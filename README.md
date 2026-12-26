@@ -69,4 +69,4 @@ python3 tests/test_boot_scripts.py
 - zram/hybridswap 与 BBRv3 均为实验性功能。6.6.165 已通过 CI 编译、产物校验及 Redmi miro 实机只读检查，宿主 LZ4KD 回归 0 失败；这不代表长期稳定，Unicode 绕过用户态行为、ZMS 写回/断电、长稳/QEMU 及 BBRv3 弱网性能/功耗等仍需专项验证。
 - Root 管理器可能伪装 `uname -r`，真实版本以 `/proc/version` 或 dmesg 的 `Linux version ...` 为准。
 - 通用补丁绕过 vermagic/CRC 加载厂商模块存在 KMI 不匹配风险，不是官方 GKI 认证。
-- 第三方组件遵守各自许可；内核源码主要为 GPL-2.0，见 [LICENSE](LICENSE)。
+- 本仓库根目录许可证为 [LICENSE](LICENSE)（**GPL-3.0**）；Linux 内核源码与 LZ4KDS 等第三方组件各自遵守其原有许可证（主要为 GPL-2.0，见各文件头部声明及 `third_party/lz4kds/LICENSE`）。
