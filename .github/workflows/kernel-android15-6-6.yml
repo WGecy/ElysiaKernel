@@ -32,9 +32,9 @@ on:
           - 'cpq'
           - 'all'
       custom_suffix:
-        description: '额外版本后缀 (可为空)'
+        description: '额外版本后缀 (默认 -ElysiaKernel，可留空)'
         required: false
-        default: ''
+        default: '-ElysiaKernel'
         type: string
       build_time:
         description: '固定编译时间戳 (N 表示使用当前时间)'

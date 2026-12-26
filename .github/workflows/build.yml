@@ -50,10 +50,10 @@ on:
         type: string
         default: 'off'
       custom_suffix:
-        description: '额外版本后缀 (拼在 -android15-8 之后, -4k 之前)'
+        description: '额外版本后缀 (拼在 -android15-8 之后, -4k 之前；默认 -ElysiaKernel，可显式留空)'
         required: false
         type: string
-        default: ''
+        default: '-ElysiaKernel'
       build_time:
         description: '固定编译时间戳 (N 表示当前时间)'
         required: false

@@ -1,6 +1,6 @@
 # GKI 2.0 通用内核 — 6.6.165
 
-面向 GKI 2.0（`android15-6.6`、4 KiB 页）Android 设备的单片内核。基线为 AOSP ACK `android15-6.6` 提交 `24ed9ed6cd5a870ca1d9053c5df39830c31aa767`（`SUBLEVEL=165`），特性在构建时集成，本仓库不提交内核源码。版本串 `6.6.165-android15-8[-后缀]-4k`（KMI generation + 页大小）。
+面向 GKI 2.0（`android15-6.6`、4 KiB 页）Android 设备的单片内核。基线为 AOSP ACK `android15-6.6` 提交 `24ed9ed6cd5a870ca1d9053c5df39830c31aa767`（`SUBLEVEL=165`），特性在构建时集成，本仓库不提交内核源码。版本串 `6.6.165-android15-8[-后缀]-4k`（KMI generation + 页大小）；Actions 默认后缀为 `-ElysiaKernel`，即 `6.6.165-android15-8-ElysiaKernel-4k`。
 
 ## 仓库结构
 
@@ -41,7 +41,7 @@ BakaSU 与 SUSFS 由脚本按选定分支拉取，其余依赖均已内置。
 
 工具链为 clang/lld 19、`ARCH=arm64 LLVM=1`；CI 固定 AOSP build-tools commit 并使用 ccache。BakaSU/SUSFS 每次构建记录实际 commit，失败不静默复用旧副本。
 
-- **`kernel-android15-6-6.yml`**：手动触发，从构建矩阵调用 `build.yml`。输入 `ksu_branch`（默认 `main`）、`susfs_branch`（默认 `gki-android15-6.6`）、`adios_lock`（`off|cpq|all`）、`custom_suffix`、`build_time`（`N` 为当前时间）。
+- **`kernel-android15-6-6.yml`**：手动触发，从构建矩阵调用 `build.yml`。输入 `ksu_branch`（默认 `main`）、`susfs_branch`（默认 `gki-android15-6.6`）、`adios_lock`（`off|cpq|all`）、`custom_suffix`（默认 `-ElysiaKernel`，可留空恢复无额外后缀）、`build_time`（`N` 为当前时间）。
 - **`build.yml`**：校验输入 → 宿主回归 → 拉取并核对 ACK → `git am patches/*.patch` → `ci-integrate.sh` 集成特性 → 断言最终 `.config` → 固定 AutoFDO profile 编译 `Image` → 符号/字符串校验 → 打包并校验 AnyKernel3。
 - **Actions 产物**：仅上传 `android15-6.6.165-<snapshot>-AnyKernel3.zip`（当前 `android15-6.6.165-2026-12-AnyKernel3.zip`，保留 30 天），原始直传，下载即可刷。包内含 `Image`、运行时文件及 `build-info.txt`（ACK、build-tools、BakaSU/SUSFS 实际 commit）；不生成独立 `Image` 或 `kernel.release`。
 
