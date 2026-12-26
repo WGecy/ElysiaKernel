@@ -649,8 +649,8 @@ stage_lz4kds() {
   [ -f "$src/include/linux/crystal_hybridswap.h" ] || die "LZ4KDS 公共头文件缺失: $src/include/linux/crystal_hybridswap.h"
   [ -f "$modpatch" ] || die "LZ4KDS 内建模块替代补丁缺失: $modpatch"
 
-  # 驱动源码来自 COMICFLY/COMICFLY-zram-lz4kds (原始面向 6.1 GKI, 已按 6.6 ACK 迁移, 详见
-  # third_party/lz4kds/README.md)。它是自带完整 zram 数据面的私有驱动, 不是邮件补丁也不是
+  # 驱动源码来自 COMICFLY/COMICFLY-zram-lz4kds (原始面向 6.1 GKI, 已按 6.6 ACK 迁移并做本地
+  # 审计加固)。它是自带完整 zram 数据面的私有驱动, 不是邮件补丁也不是
   # crypto/lz4kd 算法模块, 因此这里整目录落位 + Kconfig/Makefile 挂接:
   #   - drivers/block/crystal_hybridswap/: zcomp/zram_drv/zsmalloc 调用/ZMS/SDDC/LZ4KD 编解码
   #     (与通用 CONFIG_ZRAM 提供同一套 zram0/control 及基础 sysfs, 但 multi-comp 默认关闭,
