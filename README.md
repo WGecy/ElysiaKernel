@@ -22,7 +22,7 @@ BakaSU 与 SUSFS 由脚本按选定分支拉取，其余依赖均已内置。
 | BakaSU / KernelSU | 内建 `CONFIG_KSU=y`；SUSFS 开启时走 `KSU_SUSFS` Inline Hook，否则走 tracepoint；管理器显示版本带 `@BakaSU` |
 | SUSFS | 路径/符号隐藏、日志隐藏等 |
 | fusebpf | FUSE lookup revalidate BPF 挂接；部分 `EEXIST` 归一化为 `ENOENT` |
-| ADIOS | 默认 IO 调度器；`--adios-lock` 取 `off`、`cpq`、`all`（默认 `off`）控制运行时切换拦截 |
+| ADIOS | 默认 IO 调度器；`--adios-lock` 取 `off`、`cpq`、`all`（本地脚本默认 `off`，Actions 默认 `all`）控制运行时切换拦截 |
 | Unicode 绕过 | UTF-8 归一化不再忽略零宽字符，防止绕过路径隐藏 |
 | LZ4KDS + SDDC | 内建私有 `crystal_hybridswap` zram，默认 `lz4kds`；SDDC 以 `REF / ALIAS / DELTA` 对相似页去重 |
 | BBRv3 | 第三方实验性 TCP backport（13 个文件）；默认编入并设为默认拥塞控制，`--no-bbrv3` 跳过，`--no-bbrv3-default` 仅编入不改默认；仅影响本机发送端 |
@@ -41,7 +41,7 @@ BakaSU 与 SUSFS 由脚本按选定分支拉取，其余依赖均已内置。
 
 工具链为 clang/lld 19、`ARCH=arm64 LLVM=1`；CI 固定 AOSP build-tools commit 并使用 ccache。BakaSU/SUSFS 每次构建记录实际 commit，失败不静默复用旧副本。
 
-- **`kernel-android15-6-6.yml`**：手动触发，从构建矩阵调用 `build.yml`。输入 `ksu_branch`（默认 `main`）、`susfs_branch`（默认 `gki-android15-6.6`）、`adios_lock`（`off|cpq|all`）、`custom_suffix`（默认 `-ElysiaKernel`，可留空恢复无额外后缀）、`build_time`（`N` 为当前时间）。
+- **`kernel-android15-6-6.yml`**：手动触发，从构建矩阵调用 `build.yml`。输入 `ksu_branch`（默认 `main`）、`susfs_branch`（默认 `gki-android15-6.6`）、`adios_lock`（`off|cpq|all`，默认 `all`）、`custom_suffix`（默认 `-ElysiaKernel`，可留空恢复无额外后缀）、`build_time`（`N` 为当前时间）。
 - **`build.yml`**：校验输入 → 宿主回归 → 拉取并核对 ACK → `git am patches/*.patch` → `ci-integrate.sh` 集成特性 → 断言最终 `.config` → 固定 AutoFDO profile 编译 `Image` → 符号/字符串校验 → 打包并校验 AnyKernel3。
 - **Actions 产物**：仅上传 `android15-6.6.165-<snapshot>-AnyKernel3.zip`（当前 `android15-6.6.165-2026-12-AnyKernel3.zip`，保留 30 天），原始直传，下载即可刷。包内含 `Image`、运行时文件及 `build-info.txt`（ACK、build-tools、BakaSU/SUSFS 实际 commit）；不生成独立 `Image` 或 `kernel.release`。
 

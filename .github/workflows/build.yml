@@ -45,10 +45,10 @@ on:
         type: string
         default: 'gki-android15-6.6'
       adios_lock:
-        description: 'ADIOS 运行时切换拦截: off | cpq | all'
+        description: 'ADIOS 运行时切换拦截: off | cpq | all (默认 all)'
         required: false
         type: string
-        default: 'off'
+        default: 'all'
       custom_suffix:
         description: '额外版本后缀 (拼在 -android15-8 之后, -4k 之前；默认 -ElysiaKernel，可显式留空)'
         required: false

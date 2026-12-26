@@ -23,9 +23,9 @@ on:
         default: 'gki-android15-6.6'
         type: string
       adios_lock:
-        description: 'ADIOS 运行时切换拦截'
+        description: 'ADIOS 运行时切换拦截 (默认 all)'
         required: true
-        default: 'off'
+        default: 'all'
         type: choice
         options:
           - 'off'
